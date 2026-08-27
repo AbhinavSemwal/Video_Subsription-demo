@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamCloud - Video Subscription Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo-wrap">
+      <div class="logo-icon">▶</div>
+      <div class="logo">Stream<span>Cloud</span></div>
+    </div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#videos">Videos</a>
+      <a href="#plans">Plans</a>
+      <a href="#cloud">Cloud Architecture</a>
+    </nav>
+    <button class="btn secondary" onclick="showLogin()">Login</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-glow glow-one"></div>
+      <div class="hero-glow glow-two"></div>
+      <div class="hero-content">
+        <span class="badge">☁ Cloud Computing Classroom Demo</span>
+        <div class="instructor">
+  Instructor: <strong>Yogesh Lohumi</strong></div>
+        <h1>Stream Smarter.<br><span>Learn the Cloud.</span></h1>
+        <p>A colourful mini OTT application that demonstrates video subscription, streaming, storage, CDN, backend APIs and cloud deployment.</p>
+        <div class="hero-actions">
+          <button class="btn primary" onclick="playVideo('Featured Demo Video', false)">▶ Play Sample Video</button>
+          <button class="btn outline" onclick="scrollToSection('cloud')">☁ View Architecture</button>
+        </div>
+        <div class="hero-stats">
+          <div><strong>4+</strong><span>Demo Videos</span></div>
+          <div><strong>2</strong><span>Plans</span></div>
+          <div><strong>6</strong><span>Cloud Components</span></div>
+        </div>
+      </div>
+
+      <div class="featured-card">
+        <div class="featured-badge">FEATURED</div>
+        <div class="featured-visual">
+          <button class="play-circle" onclick="playVideo('Featured Demo Video', false)">▶</button>
+        </div>
+        <div class="featured-info">
+          <div>
+            <small>EDUCATIONAL DEMO</small>
+            <h3>Cloud Video Streaming</h3>
+          </div>
+          <span class="quality">HD</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="videos">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Video Catalogue</p>
+          <h2>Popular Videos</h2>
+        </div>
+        <p>These cards represent content metadata that would normally be fetched from a cloud database through an API.</p>
+      </div>
+
+      <div class="video-grid">
+        <article class="video-card purple-card">
+          <div class="thumb">
+            <div class="video-icon">☁</div>
+            <span class="access free">FREE</span>
+            <button class="mini-play" onclick="playVideo('Cloud Computing Basics', false)">▶</button>
+          </div>
+          <div class="card-content">
+            <h3>Cloud Computing Basics</h3>
+            <p>Learn how cloud applications work.</p>
+            <div class="meta"><span>12 min</span><span>Beginner</span></div>
+            <button onclick="playVideo('Cloud Computing Basics', false)">Watch Now</button>
+          </div>
+        </article>
+
+        <article class="video-card blue-card">
+          <div class="thumb">
+            <div class="video-icon">AWS</div>
+            <span class="access premium">PREMIUM</span>
+            <button class="mini-play" onclick="playVideo('AWS for Beginners', true)">▶</button>
+          </div>
+          <div class="card-content">
+            <h3>AWS for Beginners</h3>
+            <p>Understand EC2, S3, RDS and CloudFront.</p>
+            <div class="meta"><span>18 min</span><span>Cloud</span></div>
+            <button onclick="playVideo('AWS for Beginners', true)">Watch Now</button>
+          </div>
+        </article>
+
+        <article class="video-card pink-card">
+          <div class="thumb">
+            <div class="video-icon">🐳</div>
+            <span class="access premium">PREMIUM</span>
+            <button class="mini-play" onclick="playVideo('Docker Explained', true)">▶</button>
+          </div>
+          <div class="card-content">
+            <h3>Docker Explained</h3>
+            <p>Containers, images and deployments.</p>
+            <div class="meta"><span>15 min</span><span>DevOps</span></div>
+            <button onclick="playVideo('Docker Explained', true)">Watch Now</button>
+          </div>
+        </article>
+
+        <article class="video-card orange-card">
+          <div class="thumb">
+            <div class="video-icon">Git</div>
+            <span class="access free">FREE</span>
+            <button class="mini-play" onclick="playVideo('Git & GitHub', false)">▶</button>
+          </div>
+          <div class="card-content">
+            <h3>Git & GitHub</h3>
+            <p>Version control made simple.</p>
+            <div class="meta"><span>20 min</span><span>Tools</span></div>
+            <button onclick="playVideo('Git & GitHub', false)">Watch Now</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section alt" id="plans">
+      <div class="section-heading center">
+        <div>
+          <p class="eyebrow">Subscription</p>
+          <h2>Choose Your Plan</h2>
+        </div>
+        <p>Use this section to demonstrate how applications restrict premium content based on subscription status.</p>
+      </div>
+
+      <div class="plans">
+        <div class="plan-card">
+          <div class="plan-icon">🎬</div>
+          <h3>Free</h3>
+          <div class="price">₹0<span>/month</span></div>
+          <p>Perfect for exploring the demo.</p>
+          <ul>
+            <li>✓ Selected videos</li>
+            <li>✓ Standard quality</li>
+            <li>✓ Basic profile</li>
+          </ul>
+          <button class="btn outline wide" onclick="selectPlan('Free')">Use Free Plan</button>
+        </div>
+
+        <div class="plan-card featured-plan">
+          <div class="popular">MOST POPULAR</div>
+          <div class="plan-icon">🚀</div>
+          <h3>Premium</h3>
+          <div class="price">₹199<span>/month</span></div>
+          <p>Unlock the complete streaming library.</p>
+          <ul>
+            <li>✓ All videos</li>
+            <li>✓ HD streaming</li>
+            <li>✓ Watch history</li>
+          </ul>
+          <button class="btn primary wide" onclick="selectPlan('Premium')">Subscribe Now</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cloud">
+      <div class="section-heading center">
+        <div>
+          <p class="eyebrow">Cloud Deployment</p>
+          <h2>How the Application Works</h2>
+        </div>
+        <p>Each block below represents a typical component used in an online video subscription platform.</p>
+      </div>
+
+      <div class="cloud-flow">
+        <div class="cloud-node n1"><span>👤</span><strong>User</strong><small>Browser / Mobile</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="cloud-node n2"><span>🌐</span><strong>Frontend</strong><small>React / S3</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="cloud-node n3"><span>⚙️</span><strong>Backend API</strong><small>Node.js / EC2</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="cloud-node n4"><span>🗄️</span><strong>Database</strong><small>RDS / PostgreSQL</small></div>
+      </div>
+
+      <div class="cloud-flow secondary-flow">
+        <div class="cloud-node n5"><span>🎞️</span><strong>Video Storage</strong><small>Amazon S3</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="cloud-node n6"><span>🚀</span><strong>CDN</strong><small>CloudFront</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="cloud-node n7"><span>▶</span><strong>Streaming</strong><small>Delivered to User</small></div>
+      </div>
+
+      <div class="teaching-note">
+        <div class="note-title">💡 What happens when the user clicks “Watch Now”?</div>
+        <div class="steps-grid">
+          <div><b>1</b><span>Frontend sends a request to the backend API.</span></div>
+          <div><b>2</b><span>Backend checks user and subscription in the database.</span></div>
+          <div><b>3</b><span>Backend returns permission and a video URL.</span></div>
+          <div><b>4</b><span>Video is stored in object storage such as Amazon S3.</span></div>
+          <div><b>5</b><span>CloudFront CDN delivers the video efficiently.</span></div>
+          <div><b>6</b><span>The browser plays the video for the user.</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="logo-wrap"><div class="logo-icon small">▶</div><strong>StreamCloud</strong></div>
+    <span>Educational cloud computing demonstration</span>
+  </footer>
+
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <button class="close" onclick="closeModal()">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
